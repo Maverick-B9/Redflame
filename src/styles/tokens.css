@@ -1,0 +1,103 @@
+/* RedFlame Design System Tokens (PDF Section 4)
+ * Single source of truth for colours, typography, spacing, and radii.
+ * No hard-coded hex values outside this file.
+ */
+
+@font-face {
+  font-family: "gothambook";
+  src: url("/fonts/gothambook-webfont.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "gothammedium";
+  src: url("/fonts/gothammedium_1-webfont.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "gothamlight";
+  src: url("/fonts/gothamlight-webfont.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "gothambold";
+  src: url("/fonts/gothambold-webfont.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* 4.1 Colour tokens */
+  --bg-1: #FFFFFF;
+  --bg-2: #F7F7F7;
+  --bg-3: #252525;
+  --bg-4: #282828;
+  --bg-5: #E4E4E4;
+
+  --announce-1: #252525;
+  --announce-2: #EEEEEE;
+  --announce-live-bg: #303030;
+
+  --overlay: #000000;
+  --overlay-40: rgba(0, 0, 0, 0.4);
+  --overlay-card-badge: rgba(255, 255, 255, 0.8);
+
+  --accent: #000000;
+  --btn-bg: #000000;
+  --btn-fg: #FFFFFF;
+  --text-primary: #000000;
+  --text-dark: #222222;
+  --text-muted: #707070;
+
+  --input-border: #DFDFDF;
+  --input-hover: #BBBBBB;
+  --size-border: #D0D0D0;
+  --line: #CCCCCC;
+  --line-soft: #EBEBEB;
+  --line-pagination: #E7E7E7;
+  --pagination-fg: #939393;
+  --pagination-active: #5C5C5C;
+
+  --offer-bg: #FAFAFA;
+  --sale-red: #E50010;
+  --savings-red: #D50E0E;
+
+  --compare-pdp: #ADACAC;
+  --compare-card: #848282;
+
+  --unavailable-bg: #EBEBEB;
+  --unavailable-fg: #B3B3B3;
+
+  --login-bg: #F9F9F9;
+  --login-input-border: #9F9E9E;
+  --social-btn-bg: #F2F2F2;
+  --chip-bg: #F9F9F9;
+  --whatsapp-green: #25D366;
+
+  /* 4.2 Font families */
+  --font-book: "gothambook", "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-medium: "gothammedium", "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-light: "gothamlight", "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-bold: "gothambold", "Montserrat", system-ui, -apple-system, sans-serif;
+
+  /* 4.4 Layout & spacing */
+  --page-width: 1396px;
+  --spaced-section: 50px;
+  --announcement-height: 40px;
+  --header-height: 90px;
+  --header-height-desktop-min: 60px;
+  --radius-none: 0px;
+  --radius-offer: 4px;
+  --radius-social: 9px;
+  --radius-login-input: 10px;
+  --radius-login-card: 20px;
+}

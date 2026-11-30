@@ -1,0 +1,178 @@
+/* Account & Login Pages (Section 6.7) */
+.customer.login {
+  background-color: var(--login-bg);
+  padding: 30px 0;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media screen and (max-width: 767px) {
+  .customer.login {
+    padding: 20px 10px;
+  }
+}
+
+.customer.login .login__form {
+  width: min(440px, 100%);
+  background: var(--bg-1);
+  padding: 20px;
+  border-radius: var(--radius-login-card);
+}
+
+.rf-login__title {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.rf-login__sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0 0 20px;
+}
+
+.rf-social-btn {
+  width: 100%;
+  height: 46px;
+  background: var(--social-btn-bg);
+  border: 0;
+  border-radius: var(--radius-social);
+  font-family: var(--font-medium);
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.rf-login__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.rf-login__divider::before,
+.rf-login__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line-soft);
+}
+
+@media screen and (max-width: 767px) {
+  .rf-login__divider::before,
+  .rf-login__divider::after {
+    max-width: 100px;
+  }
+}
+
+.rf-login__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rf-phone-row {
+  display: flex;
+  gap: 8px;
+}
+
+.rf-phone-row .rf-login__input {
+  min-width: 0;
+  flex: 1;
+}
+
+.rf-login__cc {
+  width: 84px;
+  flex: 0 0 84px;
+}
+
+.rf-login__input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--login-input-border);
+  border-radius: var(--radius-login-input);
+  font-family: var(--font-book);
+  font-size: 13px;
+}
+
+.rf-login__otp {
+  margin-bottom: 30px;
+}
+
+.rf-login__submit {
+  width: 100%;
+  height: 50px;
+  margin-top: 40px;
+  border: 0;
+  border-radius: var(--radius-login-input);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-medium);
+  font-size: 14px;
+}
+
+.rf-login__links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+  font-size: 12px;
+}
+
+.rf-login__links a {
+  text-decoration: underline;
+}
+
+/* Flits Account Area */
+.rf-account-area {
+  padding-top: 40px;
+  padding-bottom: 60px;
+}
+
+.rf-account-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 32px;
+}
+
+@media screen and (max-width: 767px) {
+  .rf-account-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rf-account-nav {
+  border-right: 1px solid var(--line);
+  padding-right: 20px;
+}
+
+.rf-account-greeting {
+  font-size: 20px;
+  margin-bottom: 18px;
+}
+
+.rf-account-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rf-account-nav li {
+  margin-bottom: 12px;
+}
+
+.rf-account-nav a,
+.rf-account-logout {
+  font-size: 13px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--text-primary);
+}
+
+.rf-account-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-none);
+  padding: 20px;
+}
