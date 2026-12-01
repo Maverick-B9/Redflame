@@ -1,4 +1,5 @@
 // RedFlame Storefront Data, Brand Constants & Mock Fixtures (PDF Sections 5, 6, 8 & Appendix 1)
+import { LIVE_COLLECTION_SEEDS } from './liveCatalogData';
 
 export interface ProductImage {
   url: string;
@@ -1090,6 +1091,67 @@ export const MOCK_PRODUCTS: Product[] = [
     sizeChartType: 'trouser',
   },
 ];
+
+// Merge 229 real products captured from live redflame.in collections
+const _existingHandles = new Set(MOCK_PRODUCTS.map((p) => p.handle));
+LIVE_COLLECTION_SEEDS.forEach((seed, idx) => {
+  if (_existingHandles.has(seed.handle)) {
+    const existing = MOCK_PRODUCTS.find((p) => p.handle === seed.handle);
+    if (existing) {
+      seed.collections.forEach((c) => {
+        if (!existing.collectionHandles.includes(c)) existing.collectionHandles.push(c);
+      });
+    }
+    return;
+  }
+  const lowerTitle = seed.title.toLowerCase();
+  const isBottom =
+    lowerTitle.includes('trouser') ||
+    lowerTitle.includes('pant') ||
+    lowerTitle.includes('jean') ||
+    lowerTitle.includes('short') ||
+    lowerTitle.includes('jogger') ||
+    lowerTitle.includes('cargo') ||
+    seed.collections.some((c) =>
+      ['red-flame-trousers', 'red-flame-cargo-trousers', '4-way-stretch-trousers', 'travel-pants', 'red-flame-shorts', 'jeans'].includes(c)
+    );
+  const productType = lowerTitle.includes('t-shirt') || lowerTitle.includes('polo')
+    ? 'T-Shirt'
+    : lowerTitle.includes('kurta')
+    ? 'Kurta'
+    : lowerTitle.includes('sweatshirt') || lowerTitle.includes('hoodie')
+    ? 'Sweatshirt'
+    : lowerTitle.includes('jacket') || lowerTitle.includes('shacket') || lowerTitle.includes('overshirt')
+    ? 'Over Shirt'
+    : lowerTitle.includes('short')
+    ? 'Shorts'
+    : lowerTitle.includes('jean')
+    ? 'Jeans'
+    : lowerTitle.includes('trouser') || lowerTitle.includes('pant')
+    ? 'Trouser'
+    : 'Shirt';
+  const colHandles = [...seed.collections, 'all'];
+  if (colHandles.includes('red-flame-trousers') && !colHandles.includes('Trouser')) {
+    colHandles.push('Trouser');
+  }
+  MOCK_PRODUCTS.push({
+    id: `gid://shopify/Product/live-${idx + 100}`,
+    handle: seed.handle,
+    title: seed.title,
+    descriptionHtml: `<ul><li>${seed.title}</li><li>Crafted for everyday comfort and modern styling</li><li>Red Flame Signature Collection</li></ul>`,
+    vendor: 'Red Flame',
+    productType,
+    tags: ['Sale', productType],
+    images: [{ url: seed.img, width: 1066, height: 1386, alt: seed.title }],
+    options: [{ name: 'Size', values: isBottom ? ['28', '30', '32', '34', '36', '38'] : ['S/36', 'M/38', 'L/40', 'XL/42', '2XL/44'] }],
+    variants: isBottom
+      ? makeTrouserVariants(seed.price, seed.compareAt, `RF-L-${idx}`)
+      : makeShirtVariants(seed.price, seed.compareAt, `RF-L-${idx}`),
+    seo: { title: `${seed.title} | Red Flame`, description: `Shop ${seed.title} online at Red Flame.` },
+    collectionHandles: colHandles,
+    sizeChartType: isBottom ? 'trouser' : 'shirt',
+  });
+});
 
 // Typed Instagram feed (PDF Section 6.1 #7)
 export const INSTAGRAM_POSTS = [

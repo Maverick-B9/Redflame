@@ -197,7 +197,43 @@ const mockCatalog: Catalog = {
       handle === 'all' || handle === 'sale' || handle === 'red-flame-new-arrivals'
         ? MOCK_PRODUCTS
         : MOCK_PRODUCTS.filter((p) => p.collectionHandles.includes(handle));
-    const baseItems = pool.length > 0 ? pool : MOCK_PRODUCTS.slice(0, 12);
+    const subParentFallback: Record<string, string> = {
+      'solid-polo': 'polo-t-shirt',
+      'printed-polo': 'polo-t-shirt',
+      'solid-t-shirts': 't-shirt',
+      'printed-t-shirts': 't-shirt',
+      'relaxed-fit-t-shirt': 't-shirt',
+      'solid-kurta': 'kurta',
+      'printed-kurtas': 'kurta',
+      'denim-kurtas': 'kurta',
+      'linen-kurta': 'kurta',
+      overshirts: 'overshirts-and-jackets',
+      shackets: 'overshirts-and-jackets',
+      'red-flame-jackets': 'overshirts-and-jackets',
+      'bomber-jackets': 'overshirts-and-jackets',
+      puffer: 'overshirts-and-jackets',
+      'slim-fit-trousers': 'red-flame-trousers',
+      'skinny-fit-jeans': 'red-flame-trousers',
+      'relaxed-fit-trousers': 'red-flame-trousers',
+      'tracks-jogger': 'red-flame-trousers',
+      'red-flame-cargo-shorts': 'red-flame-shorts',
+      'knit-shorts': 'red-flame-shorts',
+      'Plain-shorts': 'red-flame-shorts',
+      'crew-neck-sweatshirts': 'red-flame-sweatshirts',
+      'hooded-sweatshirts': 'red-flame-sweatshirts',
+      'zipped-sweatshirts': 'red-flame-sweatshirts',
+      'printed-sweatshirts': 'red-flame-sweatshirts',
+      'relaxed-fit-jeans': 'jeans',
+      'slim-fit-jeans-1': 'jeans',
+      'straight-fit-jeans': 'jeans',
+    };
+    const resolvedPool =
+      pool.length > 0
+        ? pool
+        : subParentFallback[handle]
+        ? MOCK_PRODUCTS.filter((p) => p.collectionHandles.includes(subParentFallback[handle]))
+        : MOCK_PRODUCTS.slice(0, 20);
+    const baseItems = resolvedPool.length > 0 ? resolvedPool : MOCK_PRODUCTS.slice(0, 20);
     const facets = buildFacets(baseItems);
     const filtered = applyFiltersAndSort(baseItems, filters, sort);
     const offset = after ? parseInt(after, 10) || 0 : 0;
