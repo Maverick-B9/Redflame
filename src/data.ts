@@ -300,53 +300,155 @@ export const NEW_ARRIVAL_HANDLES: string[] = [
   'green-plain-long-sleeve-casual-over-shirt-rfos-41886-k',
 ];
 
+const SHIRT_SUBCATS = [
+  { label: 'All', href: '/collections/red-flame-shirts' },
+  { label: 'Printed', href: '/collections/red-flame-printed-shirts' },
+  { label: 'Checked', href: '/collections/red-flame-checked-shirts' },
+  { label: 'Striped', href: '/collections/red-flame-striped-shirts' },
+  { label: 'Resort', href: '/collections/resort-shirts' },
+  { label: 'Linen', href: '/collections/red-flame-linen-shirts' },
+  { label: 'Denim', href: '/collections/red-flame-denim-shirts' },
+  { label: 'Short Sleeve', href: '/collections/short-sleeve-shirt' },
+  { label: 'Overshirts', href: '/collections/red-flame-over-shirts' },
+];
+
+const POLO_SUBCATS = [
+  { label: 'All', href: '/collections/polo-t-shirt' },
+  { label: 'Solid', href: '/collections/solid-polo' },
+  { label: 'Printed', href: '/collections/printed-polo' },
+];
+
+const TSHIRT_SUBCATS = [
+  { label: 'All', href: '/collections/t-shirt' },
+  { label: 'Solid', href: '/collections/solid-t-shirts' },
+  { label: 'Printed', href: '/collections/printed-t-shirts' },
+  { label: 'Relaxed fit', href: '/collections/relaxed-fit-t-shirt' },
+];
+
+const KURTA_SUBCATS = [
+  { label: 'All', href: '/collections/kurta' },
+  { label: 'Solid', href: '/collections/solid-kurta' },
+  { label: 'Printed', href: '/collections/printed-kurtas' },
+  { label: 'Denim', href: '/collections/denim-kurtas' },
+  { label: 'Linen', href: '/collections/linen-kurta' },
+];
+
+const OVERSHIRT_SUBCATS = [
+  { label: 'All', href: '/collections/overshirts-and-jackets' },
+  { label: 'Overshirts', href: '/collections/overshirts' },
+  { label: 'Shackets', href: '/collections/shackets' },
+  { label: 'Jackets', href: '/collections/red-flame-jackets' },
+  { label: 'Bomber', href: '/collections/bomber-jackets' },
+  { label: 'Puffer', href: '/collections/puffer' },
+];
+
+const TROUSER_SUBCATS = [
+  { label: 'All', href: '/collections/red-flame-trousers' },
+  { label: 'Slim fit', href: '/collections/slim-fit-trousers' },
+  { label: 'Skinny fit', href: '/collections/skinny-fit-jeans' },
+  { label: 'Relaxed fit', href: '/collections/relaxed-fit-trousers' },
+  { label: 'Cargo Trousers', href: '/collections/red-flame-cargo-trousers' },
+  { label: 'Tracks & joggers', href: '/collections/tracks-jogger' },
+  { label: '4-way stretch', href: '/collections/4-way-stretch-trousers' },
+  { label: 'Travel pants', href: '/collections/travel-pants' },
+];
+
+const SHORTS_SUBCATS = [
+  { label: 'All', href: '/collections/red-flame-shorts' },
+  { label: 'Cargo', href: '/collections/red-flame-cargo-shorts' },
+  { label: 'Knit', href: '/collections/knit-shorts' },
+  { label: 'Plain', href: '/collections/Plain-shorts' },
+];
+
+const SWEATSHIRT_SUBCATS = [
+  { label: 'All', href: '/collections/red-flame-sweatshirts' },
+  { label: 'Crew neck', href: '/collections/crew-neck-sweatshirts' },
+  { label: 'Hooded', href: '/collections/hooded-sweatshirts' },
+  { label: 'Zipped', href: '/collections/zipped-sweatshirts' },
+  { label: 'Printed', href: '/collections/printed-sweatshirts' },
+];
+
+const JEANS_SUBCATS = [
+  { label: 'Relaxed Fit Jeans', href: '/collections/relaxed-fit-jeans' },
+  { label: 'Slim Fit Jeans', href: '/collections/slim-fit-jeans-1' },
+  { label: 'Straight Fit Jeans', href: '/collections/straight-fit-jeans' },
+];
+
 export const COLLECTIONS_META: Record<string, CollectionInfo> = {
-  'red-flame-shirts': {
-    handle: 'red-flame-shirts',
-    title: 'Shirts For Men',
-    subCategories: [
-      { label: 'All', href: '/collections/red-flame-shirts' },
-      { label: 'Printed', href: '/collections/red-flame-printed-shirts' },
-      { label: 'Checked', href: '/collections/red-flame-checked-shirts' },
-      { label: 'Striped', href: '/collections/red-flame-striped-shirts' },
-      { label: 'Resort', href: '/collections/resort-shirts' },
-      { label: 'Linen', href: '/collections/red-flame-linen-shirts' },
-      { label: 'Denim', href: '/collections/red-flame-denim-shirts' },
-      { label: 'Short Sleeve', href: '/collections/short-sleeve-shirt' },
-      { label: 'Overshirts', href: '/collections/red-flame-over-shirts' },
-    ],
-  },
+  // Shirts group
+  'red-flame-shirts': { handle: 'red-flame-shirts', title: 'Shirts For Men', subCategories: SHIRT_SUBCATS },
+  'red-flame-printed-shirts': { handle: 'red-flame-printed-shirts', title: 'Printed Shirts For Men', subCategories: SHIRT_SUBCATS },
+  'red-flame-checked-shirts': { handle: 'red-flame-checked-shirts', title: 'Checked Shirts For Men', subCategories: SHIRT_SUBCATS },
+  'red-flame-striped-shirts': { handle: 'red-flame-striped-shirts', title: 'Striped Shirts For Men', subCategories: SHIRT_SUBCATS },
+  'resort-shirts': { handle: 'resort-shirts', title: 'Resort Shirts For Men', subCategories: SHIRT_SUBCATS },
+  'red-flame-linen-shirts': { handle: 'red-flame-linen-shirts', title: 'Linen Shirts For Men', subCategories: SHIRT_SUBCATS },
+  'red-flame-denim-shirts': { handle: 'red-flame-denim-shirts', title: 'Denim Shirts For Men', subCategories: SHIRT_SUBCATS },
+  'short-sleeve-shirt': { handle: 'short-sleeve-shirt', title: 'Short Sleeve Shirts For Men', subCategories: SHIRT_SUBCATS },
+  'red-flame-over-shirts': { handle: 'red-flame-over-shirts', title: 'Overshirts For Men', subCategories: SHIRT_SUBCATS },
+
+  // Polos group
+  'polo-t-shirt': { handle: 'polo-t-shirt', title: 'Polo T-shirt', subCategories: POLO_SUBCATS },
+  'solid-polo': { handle: 'solid-polo', title: 'Solid Polo T-Shirts', subCategories: POLO_SUBCATS },
+  'printed-polo': { handle: 'printed-polo', title: 'Printed Polo T-Shirts', subCategories: POLO_SUBCATS },
+
+  // T-Shirts group
+  't-shirt': { handle: 't-shirt', title: 'T-Shirts For Men', subCategories: TSHIRT_SUBCATS },
+  'solid-t-shirts': { handle: 'solid-t-shirts', title: 'Solid T-Shirts For Men', subCategories: TSHIRT_SUBCATS },
+  'printed-t-shirts': { handle: 'printed-t-shirts', title: 'Printed T-Shirts For Men', subCategories: TSHIRT_SUBCATS },
+  'relaxed-fit-t-shirt': { handle: 'relaxed-fit-t-shirt', title: 'Relaxed Fit T-Shirts', subCategories: TSHIRT_SUBCATS },
+  'crew-neck-t-shirt': { handle: 'crew-neck-t-shirt', title: 'Crew Neck T-Shirts', subCategories: TSHIRT_SUBCATS },
+
+  // Kurtas group
+  kurta: { handle: 'kurta', title: 'Kurta For Men', subCategories: KURTA_SUBCATS },
+  'solid-kurta': { handle: 'solid-kurta', title: 'Solid Kurtas For Men', subCategories: KURTA_SUBCATS },
+  'printed-kurtas': { handle: 'printed-kurtas', title: 'Printed Kurtas For Men', subCategories: KURTA_SUBCATS },
+  'denim-kurtas': { handle: 'denim-kurtas', title: 'Denim Kurtas For Men', subCategories: KURTA_SUBCATS },
+  'linen-kurta': { handle: 'linen-kurta', title: 'Linen Kurtas For Men', subCategories: KURTA_SUBCATS },
+
+  // Overshirts & Jackets group
+  'overshirts-and-jackets': { handle: 'overshirts-and-jackets', title: 'Overshirts and jackets', subCategories: OVERSHIRT_SUBCATS },
+  overshirts: { handle: 'overshirts', title: 'Overshirts', subCategories: OVERSHIRT_SUBCATS },
+  shackets: { handle: 'shackets', title: 'Shackets', subCategories: OVERSHIRT_SUBCATS },
+  'red-flame-jackets': { handle: 'red-flame-jackets', title: 'Jackets For Men', subCategories: OVERSHIRT_SUBCATS },
+  'bomber-jackets': { handle: 'bomber-jackets', title: 'Bomber Jackets', subCategories: OVERSHIRT_SUBCATS },
+  puffer: { handle: 'puffer', title: 'Puffer Jackets', subCategories: OVERSHIRT_SUBCATS },
+
+  // Trousers group
+  'red-flame-trousers': { handle: 'red-flame-trousers', title: 'Trousers For Men', subCategories: TROUSER_SUBCATS },
+  'slim-fit-trousers': { handle: 'slim-fit-trousers', title: 'Slim Fit Trousers', subCategories: TROUSER_SUBCATS },
+  'skinny-fit-jeans': { handle: 'skinny-fit-jeans', title: 'Skinny Fit Trousers', subCategories: TROUSER_SUBCATS },
+  'relaxed-fit-trousers': { handle: 'relaxed-fit-trousers', title: 'Relaxed Fit Trousers', subCategories: TROUSER_SUBCATS },
+  'red-flame-cargo-trousers': { handle: 'red-flame-cargo-trousers', title: 'Cargo Trousers', subCategories: TROUSER_SUBCATS },
+  'tracks-jogger': { handle: 'tracks-jogger', title: 'Tracks & Joggers', subCategories: TROUSER_SUBCATS },
+  '4-way-stretch-trousers': { handle: '4-way-stretch-trousers', title: '4-Way Stretch Trousers', subCategories: TROUSER_SUBCATS },
+  'travel-pants': { handle: 'travel-pants', title: 'Travel Pants', subCategories: TROUSER_SUBCATS },
+  Trouser: { handle: 'Trouser', title: 'Trouser' },
+
+  // Shorts group
+  'red-flame-shorts': { handle: 'red-flame-shorts', title: 'Shorts For Men', subCategories: SHORTS_SUBCATS },
+  'red-flame-cargo-shorts': { handle: 'red-flame-cargo-shorts', title: 'Cargo Shorts', subCategories: SHORTS_SUBCATS },
+  'knit-shorts': { handle: 'knit-shorts', title: 'Knit Shorts', subCategories: SHORTS_SUBCATS },
+  'Plain-shorts': { handle: 'Plain-shorts', title: 'Plain Shorts', subCategories: SHORTS_SUBCATS },
+
+  // Sweatshirts group
+  'red-flame-sweatshirts': { handle: 'red-flame-sweatshirts', title: 'Sweatshirts For Men', subCategories: SWEATSHIRT_SUBCATS },
+  'crew-neck-sweatshirts': { handle: 'crew-neck-sweatshirts', title: 'Crew Neck Sweatshirts', subCategories: SWEATSHIRT_SUBCATS },
+  'hooded-sweatshirts': { handle: 'hooded-sweatshirts', title: 'Hooded Sweatshirts', subCategories: SWEATSHIRT_SUBCATS },
+  'zipped-sweatshirts': { handle: 'zipped-sweatshirts', title: 'Zipped Sweatshirts', subCategories: SWEATSHIRT_SUBCATS },
+  'printed-sweatshirts': { handle: 'printed-sweatshirts', title: 'Printed Sweatshirts', subCategories: SWEATSHIRT_SUBCATS },
+
+  // Jeans group
+  jeans: { handle: 'jeans', title: 'Jeans', subCategories: JEANS_SUBCATS },
+  'relaxed-fit-jeans': { handle: 'relaxed-fit-jeans', title: 'Relaxed Fit Jeans', subCategories: JEANS_SUBCATS },
+  'slim-fit-jeans-1': { handle: 'slim-fit-jeans-1', title: 'Slim Fit Jeans', subCategories: JEANS_SUBCATS },
+  'straight-fit-jeans': { handle: 'straight-fit-jeans', title: 'Straight Fit Jeans', subCategories: JEANS_SUBCATS },
+
+  // Standalone collections
   'red-flame-new-arrivals': { handle: 'red-flame-new-arrivals', title: 'New Arrivals' },
-  't-shirt': {
-    handle: 't-shirt',
-    title: 'T-Shirts For Men',
-    subCategories: [
-      { label: 'All', href: '/collections/t-shirt' },
-      { label: 'Polos', href: '/collections/polo-t-shirt' },
-      { label: 'Crew Neck', href: '/collections/crew-neck-t-shirt' },
-    ],
-  },
-  'red-flame-trousers': {
-    handle: 'red-flame-trousers',
-    title: 'Trousers For Men',
-    subCategories: [
-      { label: 'All', href: '/collections/red-flame-trousers' },
-      { label: 'Travel Pant', href: '/collections/red-flame-trousers?uff_bsouiu_tags=Travel%20Pant' },
-      { label: '4-Way Stretch', href: '/collections/4-way-stretch-trousers' },
-    ],
-  },
-  Trouser: { handle: 'Trouser', title: 'Trousers' },
   trending: { handle: 'trending', title: 'Trending' },
+  'co-ord-set': { handle: 'co-ord-set', title: 'Co-ords Set For Men' },
   sale: { handle: 'sale', title: 'Sale' },
-  'polo-t-shirt': { handle: 'polo-t-shirt', title: 'Polos' },
-  kurta: { handle: 'kurta', title: 'Kurtas' },
-  'overshirts-and-jackets': { handle: 'overshirts-and-jackets', title: 'Overshirts & Jackets' },
-  'red-flame-shorts': { handle: 'red-flame-shorts', title: 'Shorts' },
-  'co-ord-set': { handle: 'co-ord-set', title: 'Co-ords' },
-  'red-flame-sweatshirts': { handle: 'red-flame-sweatshirts', title: 'Sweatshirts' },
-  jeans: { handle: 'jeans', title: 'Jeans' },
   'red-flame-corduroy': { handle: 'red-flame-corduroy', title: 'Corduroy' },
-  'resort-shirts': { handle: 'resort-shirts', title: 'Resort Shirts' },
   all: { handle: 'all', title: 'All Products' },
 };
 

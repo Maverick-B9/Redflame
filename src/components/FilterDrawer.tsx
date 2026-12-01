@@ -21,6 +21,7 @@ export default function FilterDrawer({
   onClose,
 }: FilterDrawerProps) {
   const [expanded, setExpanded] = useState<Record<string, boolean>>({
+    productType: true,
     size: true,
     colour: true,
     fit: true,
@@ -55,19 +56,14 @@ export default function FilterDrawer({
       >
         <div className="rf-filter-drawer__head">
           <h2>Filters</h2>
-          <div className="rf-filter-drawer__head-actions">
-            <button type="button" className="rf-clear-all" onClick={onClearAll}>
-              Clear all
-            </button>
-            <button
-              type="button"
-              className="rf-icon-btn"
-              aria-label="Close filters"
-              onClick={onClose}
-            >
-              <Icon name="close" size={18} />
-            </button>
-          </div>
+          <button
+            type="button"
+            className="rf-icon-btn"
+            aria-label="Close filters"
+            onClick={onClose}
+          >
+            <Icon name="close" size={18} />
+          </button>
         </div>
 
         <div className="rf-filter-drawer__body">
@@ -85,7 +81,11 @@ export default function FilterDrawer({
                   }
                 >
                   <span>{group.label}</span>
-                  <Icon name={isOpen ? 'minus' : 'plus'} size={14} />
+                  <Icon
+                    name="caret-down"
+                    size={14}
+                    className={`rf-facet__chev${isOpen ? ' is-open' : ''}`}
+                  />
                 </button>
                 {isOpen && (
                   <ul className="rf-facet__options">
@@ -120,10 +120,17 @@ export default function FilterDrawer({
         <div className="rf-filter-drawer__foot">
           <button
             type="button"
-            className="rf-btn rf-btn--primary rf-btn--full"
+            className="rf-btn rf-btn--secondary"
+            onClick={onClearAll}
+          >
+            Clear all
+          </button>
+          <button
+            type="button"
+            className="rf-btn rf-btn--primary"
             onClick={onClose}
           >
-            Apply Filters
+            View results
           </button>
         </div>
       </aside>

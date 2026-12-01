@@ -7,11 +7,10 @@ interface SortSelectProps {
 
 const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: 'newest', label: 'Newest First' },
-  { value: 'featured', label: 'Featured' },
   { value: 'price-asc', label: 'Price: Low to High' },
   { value: 'price-desc', label: 'Price: High to Low' },
-  { value: 'title-asc', label: 'Alphabetically, A-Z' },
-  { value: 'title-desc', label: 'Alphabetically, Z-A' },
+  { value: 'title-asc', label: 'Alphabetically: A-Z' },
+  { value: 'title-desc', label: 'Alphabetically: Z-A' },
 ];
 
 export default function SortSelect({ value, onChange }: SortSelectProps) {

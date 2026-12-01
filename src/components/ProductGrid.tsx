@@ -55,6 +55,7 @@ export default function ProductGrid({
             showSecondaryImage={showSecondaryImage}
             showCompareAt={showCompareAt}
             showSavings={showSavings}
+            showSwatches
             priority={idx < 4}
           />
         ))}

@@ -251,6 +251,14 @@
   color: var(--text-primary);
 }
 
+.rf-facet__chev {
+  transition: transform 0.25s ease;
+}
+
+.rf-facet__chev.is-open {
+  transform: rotate(180deg);
+}
+
 .rf-facet__options {
   list-style: none;
   margin: 8px 0 0;
@@ -296,6 +304,9 @@
 .rf-filter-drawer__foot {
   padding: 14px 20px;
   border-top: 1px solid var(--line-soft);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 
 /* Mobile fixed bottom Filter / Sort bar */
