@@ -90,8 +90,64 @@
   padding-right: 24px;
 }
 
+.popular-search {
+  margin-top: 24px;
+  padding-right: 24px;
+  border-right: 1px solid var(--line-soft);
+}
+
+.popular-search #show-hidden-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  padding: 6px 0;
+  font-family: var(--font-book);
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.popular-search__chev {
+  transition: transform 0.25s ease;
+}
+
+.popular-search__chev.is-open {
+  transform: rotate(180deg);
+}
+
+.popular-search .hidden-menu {
+  padding-top: 12px;
+}
+
+.popular-search .title-head {
+  font-size: 12px;
+  font-family: var(--font-medium);
+  margin: 10px 0 6px;
+}
+
+.popular-search .category-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+
+.popular-search .category-items a {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.popular-search .category-items a:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
 @media screen and (max-width: 989px) {
-  .rf-footer__cols {
+  .rf-footer__cols,
+  .popular-search {
     grid-template-columns: 1fr;
     border-right: 0;
     padding-right: 0;
@@ -170,11 +226,10 @@
 
 .rf-footer__form {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   background: var(--bg-1);
-  border: 1px solid var(--input-border);
-  padding: 4px 12px;
-  margin-bottom: 10px;
+  padding: 8px;
+  margin-bottom: 12px;
 }
 
 .rf-footer__input {
@@ -184,13 +239,18 @@
   background: transparent;
   font-family: var(--font-book);
   font-size: 13px;
-  padding: 10px 4px;
+  padding: 10px 8px;
 }
 
 .rf-footer__submit {
-  font-size: 11px;
+  background: var(--bg-2);
+  border: 0;
   border-radius: var(--radius-none);
-  padding: 8px 12px;
+  font-family: var(--font-medium);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+  padding: 12px 24px;
 }
 
 .rf-footer__note {
@@ -257,15 +317,12 @@
   list-style: none;
   margin: 0;
   padding: 0;
+  align-items: center;
 }
 
-.rf-footer__pay-badge {
-  background: var(--bg-1);
-  border: 1px solid var(--line-soft);
-  padding: 3px 8px;
-  font-size: 10px;
-  font-family: var(--font-medium);
-  color: var(--text-dark);
+.rf-footer__payments li {
+  display: inline-flex;
+  align-items: center;
 }
 
 .rf-footer__copyright {

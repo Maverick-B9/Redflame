@@ -24,6 +24,11 @@ export interface ColourSibling {
   image: string;
 }
 
+export interface SwatchDot {
+  name: string;
+  hex: string;
+}
+
 export interface Product {
   id: string;
   handle: string;
@@ -43,6 +48,7 @@ export interface Product {
   fabric?: string;
   collectionHandles: string[];
   colourSiblings?: ColourSibling[];
+  colourSwatches?: SwatchDot[];
   sizeChartType?: 'shirt' | 'trouser' | 'tshirt';
 }
 
@@ -396,6 +402,10 @@ export const MOCK_PRODUCTS: Product[] = [
     fabric: 'Cotton',
     collectionHandles: ['red-flame-new-arrivals', 'red-flame-shirts', 'resort-shirts', 'trending', 'sale', 'all'],
     sizeChartType: 'shirt',
+    colourSwatches: [
+      { name: 'Black', hex: '#111111' },
+      { name: 'Cream', hex: '#EDE6D6' },
+    ],
     colourSiblings: [
       { handle: 'boxy-fit-knit-shirt-black', colour: 'Black', hex: '#111111', image: 'https://redflame.in/cdn/shop/files/5RFSH-42689-A_2.jpg?v=1787211725' },
       { handle: 'boxy-fit-knit-shirt', colour: 'Cream', hex: '#EDE6D6', image: 'https://redflame.in/cdn/shop/files/5RFSH-42689-A_2.jpg?v=1787211725' },
@@ -422,6 +432,14 @@ export const MOCK_PRODUCTS: Product[] = [
     pattern: 'Solid',
     fabric: 'Linen',
     collectionHandles: ['red-flame-new-arrivals', 'red-flame-shirts', 'red-flame-linen-shirts', 'trending', 'sale', 'all'],
+    colourSwatches: [
+      { name: 'White', hex: '#FFFFFF' },
+      { name: 'Black', hex: '#111111' },
+      { name: 'Cream', hex: '#EDE6D6' },
+      { name: 'Navy', hex: '#1E2942' },
+      { name: 'Dark Green', hex: '#233B2C' },
+      { name: 'Natural', hex: '#D8CFC2' },
+    ],
     sizeChartType: 'shirt',
   },
   {
@@ -445,6 +463,10 @@ export const MOCK_PRODUCTS: Product[] = [
     pattern: 'Printed',
     fabric: 'Cotton',
     collectionHandles: ['red-flame-new-arrivals', 'red-flame-shirts', 'red-flame-printed-shirts', 'resort-shirts', 'sale', 'all'],
+    colourSwatches: [
+      { name: 'Cream', hex: '#EDE6D6' },
+      { name: 'Green', hex: '#6A8374' },
+    ],
     sizeChartType: 'shirt',
   },
   {
@@ -468,6 +490,10 @@ export const MOCK_PRODUCTS: Product[] = [
     pattern: 'Solid',
     fabric: 'Cotton',
     collectionHandles: ['red-flame-new-arrivals', 'red-flame-shirts', 'short-sleeve-shirt', 'trending', 'sale', 'all'],
+    colourSwatches: [
+      { name: 'Grey', hex: '#6E737B' },
+      { name: 'Navy', hex: '#1E2942' },
+    ],
     sizeChartType: 'shirt',
   },
   {
@@ -490,6 +516,13 @@ export const MOCK_PRODUCTS: Product[] = [
     pattern: 'Solid',
     fabric: 'Cotton',
     collectionHandles: ['red-flame-new-arrivals', 'red-flame-trousers', 'Trouser', 'trending', 'sale', 'all'],
+    colourSwatches: [
+      { name: 'Khaki', hex: '#C3B091' },
+      { name: 'Grey', hex: '#9CA3AF' },
+      { name: 'Cream', hex: '#EDE6D6' },
+      { name: 'Black', hex: '#111111' },
+      { name: 'Olive', hex: '#6B7356' },
+    ],
     sizeChartType: 'trouser',
   },
   {
@@ -512,6 +545,11 @@ export const MOCK_PRODUCTS: Product[] = [
     pattern: 'Solid',
     fabric: '4-Way Stretch',
     collectionHandles: ['red-flame-new-arrivals', 'red-flame-trousers', 'Trouser', '4-way-stretch-trousers', 'sale', 'all'],
+    colourSwatches: [
+      { name: 'Grey', hex: '#B9BDBF' },
+      { name: 'Dark Grey', hex: '#4B5054' },
+      { name: 'Brown', hex: '#6D5A4B' },
+    ],
     sizeChartType: 'trouser',
   },
   {
@@ -534,6 +572,11 @@ export const MOCK_PRODUCTS: Product[] = [
     pattern: 'Striped',
     fabric: '4-Way Stretch',
     collectionHandles: ['red-flame-new-arrivals', 'red-flame-trousers', 'Trouser', '4-way-stretch-trousers', 'trending', 'sale', 'all'],
+    colourSwatches: [
+      { name: 'Brown', hex: '#5A4637' },
+      { name: 'Navy', hex: '#1E2942' },
+      { name: 'Black', hex: '#111111' },
+    ],
     sizeChartType: 'trouser',
   },
   {
@@ -556,6 +599,12 @@ export const MOCK_PRODUCTS: Product[] = [
     pattern: 'Solid',
     fabric: '4-Way Stretch',
     collectionHandles: ['red-flame-new-arrivals', 'red-flame-trousers', 'Trouser', 'sale', 'all'],
+    colourSwatches: [
+      { name: 'Grey', hex: '#C5C6C7' },
+      { name: 'Dark Grey', hex: '#595A5C' },
+      { name: 'Brown', hex: '#5B4D3D' },
+      { name: 'Black', hex: '#111111' },
+    ],
     sizeChartType: 'trouser',
   },
   {
@@ -579,6 +628,10 @@ export const MOCK_PRODUCTS: Product[] = [
     pattern: 'Solid',
     fabric: 'Corduroy',
     collectionHandles: ['red-flame-new-arrivals', 'overshirts-and-jackets', 'red-flame-over-shirts', 'red-flame-corduroy', 'sale', 'all'],
+    colourSwatches: [
+      { name: 'White', hex: '#F3F2EE' },
+      { name: 'Olive', hex: '#4B533F' },
+    ],
     sizeChartType: 'shirt',
   },
   {
@@ -602,6 +655,10 @@ export const MOCK_PRODUCTS: Product[] = [
     pattern: 'Solid',
     fabric: 'Denim',
     collectionHandles: ['red-flame-new-arrivals', 'overshirts-and-jackets', 'red-flame-over-shirts', 'red-flame-denim-shirts', 'sale', 'all'],
+    colourSwatches: [
+      { name: 'Blue', hex: '#3B5875' },
+      { name: 'Black', hex: '#1F2326' },
+    ],
     sizeChartType: 'shirt',
   },
   {
@@ -625,6 +682,13 @@ export const MOCK_PRODUCTS: Product[] = [
     pattern: 'Solid',
     fabric: 'Nylon',
     collectionHandles: ['red-flame-new-arrivals', 'overshirts-and-jackets', 'red-flame-over-shirts', 'sale', 'all'],
+    colourSwatches: [
+      { name: 'Sky Blue', hex: '#9BB9D4' },
+      { name: 'Cream', hex: '#EDE6D6' },
+      { name: 'Dark Grey', hex: '#4B5054' },
+      { name: 'Black', hex: '#111111' },
+      { name: 'Light Green', hex: '#8FA38E' },
+    ],
     sizeChartType: 'shirt',
   },
   {
@@ -648,6 +712,13 @@ export const MOCK_PRODUCTS: Product[] = [
     pattern: 'Solid',
     fabric: 'Nylon',
     collectionHandles: ['red-flame-new-arrivals', 'overshirts-and-jackets', 'red-flame-over-shirts', 'sale', 'all'],
+    colourSwatches: [
+      { name: 'Sky Blue', hex: '#9BB9D4' },
+      { name: 'Cream', hex: '#EDE6D6' },
+      { name: 'Dark Grey', hex: '#4B5054' },
+      { name: 'Black', hex: '#111111' },
+      { name: 'Light Green', hex: '#8FA38E' },
+    ],
     sizeChartType: 'shirt',
   },
   // 12 plausible sibling / category products (mock)

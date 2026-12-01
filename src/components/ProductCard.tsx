@@ -15,6 +15,9 @@ interface ProductCardProps {
   showSku?: boolean;
   showCompareAt?: boolean;
   showSavings?: boolean;
+  showBadge?: boolean;
+  showSwatches?: boolean;
+  wishlistPlacement?: 'image' | 'title';
   sectionId?: string;
   priority?: boolean;
 }
@@ -26,6 +29,9 @@ export default function ProductCard({
   showVendor = false,
   showCompareAt = true,
   showSavings = false,
+  showBadge = true,
+  showSwatches = false,
+  wishlistPlacement = 'image',
   priority = false,
 }: ProductCardProps) {
   const { has, toggle } = useWishlist();
@@ -36,6 +42,19 @@ export default function ProductCard({
   const primaryImg = product.images[0];
   const secondaryImg = showSecondaryImage ? product.images[1] : undefined;
   const to = `/products/${product.handle}`;
+  const swatches = product.colourSwatches || [];
+
+  const wishBtn = (
+    <button
+      type="button"
+      className={`${wishlistPlacement === 'title' ? 'rf-card__wish-inline' : 'rf-card__wish'}${wished ? ' is-wished' : ''}`}
+      aria-label={wished ? `Remove ${product.title} from wishlist` : `Add ${product.title} to wishlist`}
+      aria-pressed={wished}
+      onClick={() => toggle(product.handle)}
+    >
+      <Icon name="heart" size={18} fill={wished ? 'currentColor' : 'none'} />
+    </button>
+  );
 
   return (
     <article className="card-wrapper rf-card">
@@ -62,31 +81,41 @@ export default function ProductCard({
             />
           )}
         </Link>
-        <Badge tags={product.tags} />
-        <button
-          type="button"
-          className={`rf-card__wish${wished ? ' is-wished' : ''}`}
-          aria-label={wished ? `Remove ${product.title} from wishlist` : `Add ${product.title} to wishlist`}
-          aria-pressed={wished}
-          onClick={() => toggle(product.handle)}
-        >
-          <Icon name="heart" size={18} fill={wished ? 'currentColor' : 'none'} />
-        </button>
+        {showBadge && <Badge tags={product.tags} />}
+        {wishlistPlacement === 'image' && wishBtn}
       </div>
 
       <div className="rf-card__info">
         {showVendor && <div className="rf-card__vendor">{product.vendor}</div>}
-        <h3 className="card__heading">
-          <Link to={to} className="rf-card__title">
-            {product.title}
-          </Link>
-        </h3>
+        <div className="rf-card__title-row">
+          <h3 className="card__heading">
+            <Link to={to} className="rf-card__title">
+              {product.title}
+            </Link>
+          </h3>
+          {wishlistPlacement === 'title' && wishBtn}
+        </div>
         <Price
           price={price}
           compareAtPrice={compareAt}
           showCompareAt={showCompareAt}
           showSavings={showSavings}
         />
+        {showSwatches && swatches.length > 0 && (
+          <div className="rf-card__swatches" aria-label="Available colours">
+            {swatches.slice(0, 5).map((sw, idx) => (
+              <span
+                key={sw.name + idx}
+                title={sw.name}
+                className={`rf-card__swatch${idx === swatches.length - 1 ? ' is-active' : ''}`}
+                style={{ backgroundColor: sw.hex }}
+              />
+            ))}
+            {swatches.length > 5 && (
+              <span className="rf-card__swatch-more">+{swatches.length - 5}</span>
+            )}
+          </div>
+        )}
       </div>
     </article>
   );

@@ -35,20 +35,21 @@ export default function NewArrivalTabs({ products }: NewArrivalTabsProps) {
       </div>
 
       {showTabs && (
-        <div className="home-pr-tabs" role="tablist" aria-label="Filter New Arrivals by type">
+        <ul className="home-pr-tabs" role="tablist" aria-label="Filter New Arrivals by type">
           {types.map((t) => (
-            <button
-              key={t}
-              type="button"
-              role="tab"
-              aria-selected={selectedType === t}
-              className={`home-pr-tabs__btn${selectedType === t ? ' is-active' : ''}`}
-              onClick={() => setSelectedType(t)}
-            >
-              {t}
-            </button>
+            <li key={t}>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={selectedType === t}
+                className={`home-pr-tabs__btn${selectedType === t ? ' is-active' : ''}`}
+                onClick={() => setSelectedType(t)}
+              >
+                {t}
+              </button>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
 
       <div className="rf-home-grid">
@@ -61,6 +62,9 @@ export default function NewArrivalTabs({ products }: NewArrivalTabsProps) {
             showVendor={false}
             showCompareAt={false}
             showSavings={false}
+            showBadge={false}
+            showSwatches
+            wishlistPlacement="title"
             priority={idx < 4}
           />
         ))}
