@@ -44,8 +44,10 @@ export default function Collection() {
     });
     const pMin = searchParams.get('filter.v.price.gte');
     const pMax = searchParams.get('filter.v.price.lte');
+    const tagParam = searchParams.get('uff_bsouiu_tags');
     if (pMin) f.priceMin = Number(pMin);
     if (pMax) f.priceMax = Number(pMax);
+    if (tagParam) f.tag = tagParam;
     return f;
   }, [searchParams]);
 

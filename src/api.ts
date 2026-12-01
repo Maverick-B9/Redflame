@@ -18,6 +18,7 @@ import {
 
 export interface FilterParams {
   availability?: ('in-stock' | 'out-of-stock')[];
+  tag?: string;
   size?: string[];
   colour?: string[];
   fit?: string[];
@@ -115,6 +116,15 @@ function buildFacets(items: Product[]): FacetGroup[] {
 function applyFiltersAndSort(items: Product[], filters?: FilterParams, sort: SortKey = 'newest'): Product[] {
   let list = [...items];
   if (filters) {
+    if (filters.tag) {
+      const tLower = filters.tag.toLowerCase();
+      list = list.filter(
+        (p) =>
+          p.title.toLowerCase().includes(tLower) ||
+          p.productType.toLowerCase().includes(tLower) ||
+          p.tags.some((t) => t.toLowerCase().includes(tLower))
+      );
+    }
     if (filters.availability?.length) {
       list = list.filter((p) => {
         const inStock = p.variants.some((v) => v.availableForSale);
@@ -206,42 +216,45 @@ const mockCatalog: Catalog = {
       handle === 'all' || handle === 'sale' || handle === 'red-flame-new-arrivals'
         ? MOCK_PRODUCTS
         : MOCK_PRODUCTS.filter((p) => p.collectionHandles.includes(handle));
-    const subParentFallback: Record<string, string> = {
-      'solid-polo': 'polo-t-shirt',
-      'printed-polo': 'polo-t-shirt',
-      'solid-t-shirts': 't-shirt',
-      'printed-t-shirts': 't-shirt',
-      'relaxed-fit-t-shirt': 't-shirt',
-      'solid-kurta': 'kurta',
-      'printed-kurtas': 'kurta',
-      'denim-kurtas': 'kurta',
-      'linen-kurta': 'kurta',
-      overshirts: 'overshirts-and-jackets',
-      shackets: 'overshirts-and-jackets',
-      'red-flame-jackets': 'overshirts-and-jackets',
-      'bomber-jackets': 'overshirts-and-jackets',
-      puffer: 'overshirts-and-jackets',
-      'slim-fit-trousers': 'red-flame-trousers',
-      'skinny-fit-jeans': 'red-flame-trousers',
-      'relaxed-fit-trousers': 'red-flame-trousers',
-      'tracks-jogger': 'red-flame-trousers',
-      'red-flame-cargo-shorts': 'red-flame-shorts',
-      'knit-shorts': 'red-flame-shorts',
-      'Plain-shorts': 'red-flame-shorts',
-      'crew-neck-sweatshirts': 'red-flame-sweatshirts',
-      'hooded-sweatshirts': 'red-flame-sweatshirts',
-      'zipped-sweatshirts': 'red-flame-sweatshirts',
-      'printed-sweatshirts': 'red-flame-sweatshirts',
-      'relaxed-fit-jeans': 'jeans',
-      'slim-fit-jeans-1': 'jeans',
-      'straight-fit-jeans': 'jeans',
+    const subParentFallback: Record<string, { parent: string; keywords: string[] }> = {
+      'solid-polo': { parent: 'polo-t-shirt', keywords: ['solid', 'plain'] },
+      'printed-polo': { parent: 'polo-t-shirt', keywords: ['print', 'stripe', 'jacquard'] },
+      'solid-t-shirts': { parent: 't-shirt', keywords: ['solid', 'plain'] },
+      'printed-t-shirts': { parent: 't-shirt', keywords: ['print', 'floral', 'graphic'] },
+      'relaxed-fit-t-shirt': { parent: 't-shirt', keywords: ['relaxed', 'boxy', 'drop'] },
+      'solid-kurta': { parent: 'kurta', keywords: ['solid', 'plain'] },
+      'printed-kurtas': { parent: 'kurta', keywords: ['print'] },
+      'denim-kurtas': { parent: 'kurta', keywords: ['denim'] },
+      'linen-kurta': { parent: 'kurta', keywords: ['linen'] },
+      overshirts: { parent: 'overshirts-and-jackets', keywords: ['overshirt', 'over shirt'] },
+      shackets: { parent: 'overshirts-and-jackets', keywords: ['shacket'] },
+      'red-flame-jackets': { parent: 'overshirts-and-jackets', keywords: ['jacket'] },
+      'bomber-jackets': { parent: 'overshirts-and-jackets', keywords: ['bomber'] },
+      puffer: { parent: 'overshirts-and-jackets', keywords: ['puffer'] },
+      'slim-fit-trousers': { parent: 'red-flame-trousers', keywords: ['slim'] },
+      'skinny-fit-jeans': { parent: 'red-flame-trousers', keywords: ['skinny', 'narrow'] },
+      'relaxed-fit-trousers': { parent: 'red-flame-trousers', keywords: ['relaxed'] },
+      'tracks-jogger': { parent: 'red-flame-trousers', keywords: ['track', 'jogger'] },
+      'red-flame-cargo-shorts': { parent: 'red-flame-shorts', keywords: ['cargo'] },
+      'knit-shorts': { parent: 'red-flame-shorts', keywords: ['knit'] },
+      'Plain-shorts': { parent: 'red-flame-shorts', keywords: ['plain', 'solid'] },
+      'crew-neck-sweatshirts': { parent: 'red-flame-sweatshirts', keywords: ['crew'] },
+      'hooded-sweatshirts': { parent: 'red-flame-sweatshirts', keywords: ['hood'] },
+      'zipped-sweatshirts': { parent: 'red-flame-sweatshirts', keywords: ['zip'] },
+      'printed-sweatshirts': { parent: 'red-flame-sweatshirts', keywords: ['print'] },
+      'relaxed-fit-jeans': { parent: 'jeans', keywords: ['relaxed'] },
+      'slim-fit-jeans-1': { parent: 'jeans', keywords: ['slim'] },
+      'straight-fit-jeans': { parent: 'jeans', keywords: ['straight'] },
     };
-    const resolvedPool =
-      pool.length > 0
-        ? pool
-        : subParentFallback[handle]
-        ? MOCK_PRODUCTS.filter((p) => p.collectionHandles.includes(subParentFallback[handle]))
-        : MOCK_PRODUCTS.slice(0, 20);
+    let resolvedPool = pool;
+    if (resolvedPool.length === 0 && subParentFallback[handle]) {
+      const { parent, keywords } = subParentFallback[handle];
+      const parentItems = MOCK_PRODUCTS.filter((p) => p.collectionHandles.includes(parent));
+      const matched = parentItems.filter((p) =>
+        keywords.some((kw) => p.title.toLowerCase().includes(kw) || p.handle.toLowerCase().includes(kw))
+      );
+      resolvedPool = matched.length > 0 ? matched : parentItems.slice(0, 6);
+    }
     const baseItems = resolvedPool.length > 0 ? resolvedPool : MOCK_PRODUCTS.slice(0, 20);
     const facets = buildFacets(baseItems);
     const filtered = applyFiltersAndSort(baseItems, filters, sort);
@@ -265,11 +278,11 @@ const mockCatalog: Catalog = {
     const q = query.trim().toLowerCase();
     const matched = q
       ? MOCK_PRODUCTS.filter(
-          (p) =>
-            p.title.toLowerCase().includes(q) ||
-            p.productType.toLowerCase().includes(q) ||
-            p.tags.some((t) => t.toLowerCase().includes(q))
-        )
+        (p) =>
+          p.title.toLowerCase().includes(q) ||
+          p.productType.toLowerCase().includes(q) ||
+          p.tags.some((t) => t.toLowerCase().includes(q))
+      )
       : MOCK_PRODUCTS;
     const facets = buildFacets(matched);
     const filtered = applyFiltersAndSort(matched, filters, sort);

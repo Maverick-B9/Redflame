@@ -279,6 +279,7 @@
     height: 80vh;
     transform: translateY(100%);
   }
+
   .rf-filter-drawer.is-open {
     transform: translateY(0);
   }
@@ -409,6 +410,7 @@
     grid-template-columns: 1fr 1px 1fr;
     align-items: center;
   }
+
   .rf-mobile-filter-bar__btn {
     height: 100%;
     display: inline-flex;
@@ -421,16 +423,19 @@
     font-size: 13px;
     color: var(--text-primary);
   }
+
   .rf-mobile-filter-bar__divider {
     height: 24px;
     background: var(--line);
   }
+
   .rf-mobile-filter-bar__sort {
     height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
   }
+
   .rf-mobile-filter-bar__sort .rf-sort__select {
     border: 0;
     font-family: var(--font-medium);
@@ -460,11 +465,13 @@
   .rf-collection-grid-wrap {
     padding: 0;
   }
+
   .rf-collection-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 2px;
     row-gap: 45px;
   }
+
   .rf-collection-grid .rf-card {
     margin: 0;
   }
