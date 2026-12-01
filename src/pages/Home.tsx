@@ -1,5 +1,4 @@
 import { getNewArrivalProducts } from '../api';
-import InstagramGrid from '../components/InstagramGrid';
 import NewArrivalTabs from '../components/NewArrivalTabs';
 import ShopByCategory from '../components/ShopByCategory';
 import Slideshow from '../components/Slideshow';
@@ -56,7 +55,6 @@ export default function Home() {
       />
       <ShopByCategory />
       <NewArrivalTabs products={newArrivals} />
-      <InstagramGrid />
       <TrustStrip />
     </>
   );

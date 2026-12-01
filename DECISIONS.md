@@ -16,6 +16,7 @@ Running log of architectural decisions, source conflict resolutions, and `TODO` 
 | 8 | Implement `Catalog` adapter in `src/api.ts` with `mock` (24 real/plausible products using Appendix 1 handles + live-captured data) and `shopify` (Storefront GraphQL API), switched by `CATALOG_SOURCE` (`VITE_CATALOG_SOURCE`). | PDF Section 8. `TODO(integration)`: owner to supply `NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN` and `NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN`. | PDF Section 8 |
 | 9 | Use `swiper` (`swiper/react`) for `AnnouncementBar`, `HeroSlideshow`, and mobile PDP gallery. | PDF Section 3 & 5.1. | PDF Section 3 |
 | 10 | Account / OTP login UI (`Simplify My Login` + `Flits` account layout) built behind an auth interface in `src/pages/Account.tsx`. | PDF Section 6.7. `TODO(integration)`: wire to Shopify Customer Account API / OTP provider. | PDF Section 6.7 |
+| 11 | Removed `InstagramGrid` from `src/pages/Home.tsx` so New Arrival flows directly into `TrustStrip`. | Live `https://redflame.in` renders `#insta-feed` empty (no Instagram section visible); live site wins per Section 1. | Live `https://redflame.in` |
 
 ## Suggestions (Non-blocking Improvements Left Out for Fidelity)
 - None yet (strictly emulating `redflame.in`).
