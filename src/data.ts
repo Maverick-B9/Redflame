@@ -493,7 +493,10 @@ export const MOCK_PRODUCTS: Product[] = [
     tags: ['Sale', 'Shirt', 'Resort', 'Boxy Fit', 'Short Sleeves', 'Cream'],
     images: [
       { url: 'https://redflame.in/cdn/shop/files/5RFSH-42689-A_2.jpg?v=1787211725', width: 1066, height: 1386, alt: 'Boxy Fit Knit Shirt Cream Front' },
-      { url: 'https://redflame.in/cdn/shop/files/5RFSH-42689-A_2.jpg?v=1787211725', width: 1066, height: 1386, alt: 'Boxy Fit Knit Shirt Cream Back' },
+      { url: 'https://redflame.in/cdn/shop/files/1RFSH-42689-A_3.jpg?v=1787211725', width: 1066, height: 1386, alt: 'Boxy Fit Knit Shirt Cream Back' },
+      { url: 'https://redflame.in/cdn/shop/files/2RFSH-42689-A_5.jpg?v=1787211725', width: 1066, height: 1386, alt: 'Boxy Fit Knit Shirt Cream Side' },
+      { url: 'https://redflame.in/cdn/shop/files/4RFSH-42689-A_4.jpg?v=1787211725', width: 1066, height: 1386, alt: 'Boxy Fit Knit Shirt Cream Detail' },
+      { url: 'https://redflame.in/cdn/shop/files/6RFSH-42689-A_1.jpg?v=1787211725', width: 1066, height: 1386, alt: 'Boxy Fit Knit Shirt Cream Look' },
     ],
     options: [{ name: 'Size', values: ['S/36', 'M/38', 'L/40', 'XL/42', '2XL/44', '3XL/46'] }],
     variants: makeShirtVariants(1169, 1299, 'RFSH-42689-A', ['S/36', '3XL/46']),

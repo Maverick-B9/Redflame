@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
+import type { Swiper as SwiperInstance } from 'swiper';
 import 'swiper/css';
 import { catalog } from '../api';
 import { useCart } from '../cart';
 import Accordion from '../components/Accordion';
-import Badge from '../components/Badge';
 import Breadcrumbs from '../components/Breadcrumbs';
 import ColourSiblings from '../components/ColourSiblings';
 import Icon from '../components/Icon';
@@ -38,7 +38,9 @@ export default function ProductPage() {
   const [activeImgIdx, setActiveImgIdx] = useState(0);
   const [zoomOpen, setZoomOpen] = useState(false);
   const [sizeChartOpen, setSizeChartOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [mobileSwiper, setMobileSwiper] = useState<SwiperInstance | null>(null);
 
   useEffect(() => {
     document.body.classList.add('is-pdp-page');
@@ -132,50 +134,46 @@ export default function ProductPage() {
     <>
       <section className="rf-pdp page-width">
         <div className="rf-pdp__grid">
-          {/* Desktop Media Gallery (sticky + left vertical thumbs) */}
+          {/* Desktop 2-Column Photo Grid (matches live redflame.in) */}
           <div className="rf-pdp__media-desktop">
-            <div className="rf-pdp__sticky">
-              <div className="product__media-sublist">
-                {images.map((img, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    className={`rf-pdp__thumb${idx === activeImgIdx ? ' is-active' : ''}`}
-                    aria-label={`View image ${idx + 1}`}
-                    onClick={() => setActiveImgIdx(idx)}
-                  >
-                    <Img src={img.url} alt={img.alt || product.title} defaultWidth={165} />
-                  </button>
-                ))}
-              </div>
-              <div className="rf-pdp__main-media">
-                <Badge tags={product.tags} className="rf-pdp__badge" />
-                {activeImg && (
-                  <button
-                    type="button"
-                    className="rf-pdp__zoom-btn"
-                    aria-label="Zoom product image"
-                    onClick={() => setZoomOpen(true)}
-                  >
-                    <Img
-                      src={activeImg.url}
-                      alt={activeImg.alt || product.title}
-                      defaultWidth={940}
-                      loading="eager"
-                    />
-                  </button>
-                )}
-              </div>
+            <div className={`rf-pdp__photo-grid${images.length === 1 ? ' is-single' : ''}`}>
+              {images.map((img, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  className="rf-pdp__zoom-btn"
+                  aria-label={`Zoom ${product.title} image ${idx + 1}`}
+                  onClick={() => {
+                    setActiveImgIdx(idx);
+                    setZoomOpen(true);
+                  }}
+                >
+                  <Img
+                    src={img.url}
+                    alt={img.alt || product.title}
+                    defaultWidth={940}
+                    loading={idx < 2 ? 'eager' : 'lazy'}
+                  />
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Mobile Swiper Gallery */}
+          {/* Mobile Swiper Gallery + Horizontal Thumb Strip */}
           <div className="rf-pdp__media-mobile">
-            <Badge tags={product.tags} className="rf-pdp__badge-mobile" />
-            <Swiper onSlideChange={(s) => setActiveImgIdx(s.activeIndex)}>
+            <Swiper
+              onSwiper={setMobileSwiper}
+              onSlideChange={(s) => setActiveImgIdx(s.activeIndex)}
+            >
               {images.map((img, idx) => (
                 <SwiperSlide key={idx}>
-                  <div className="rf-pdp__mobile-slide" onClick={() => setZoomOpen(true)}>
+                  <div
+                    className="rf-pdp__mobile-slide"
+                    onClick={() => {
+                      setActiveImgIdx(idx);
+                      setZoomOpen(true);
+                    }}
+                  >
                     <Img
                       src={img.url}
                       alt={img.alt || product.title}
@@ -186,9 +184,27 @@ export default function ProductPage() {
                 </SwiperSlide>
               ))}
             </Swiper>
+            {images.length > 1 && (
+              <div className="rf-pdp__mobile-thumbs">
+                {images.map((img, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    className={`rf-pdp__mobile-thumb${idx === activeImgIdx ? ' is-active' : ''}`}
+                    aria-label={`View image ${idx + 1}`}
+                    onClick={() => {
+                      setActiveImgIdx(idx);
+                      mobileSwiper?.slideTo(idx);
+                    }}
+                  >
+                    <Img src={img.url} alt="" defaultWidth={165} />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
-          {/* Right Info Stack (exact Section 6.3 order) */}
+          {/* Sticky Right Info Stack (exact live order) */}
           <div className="rf-pdp__info">
             <Breadcrumbs
               items={[
@@ -212,12 +228,6 @@ export default function ProductPage() {
               >
                 <Icon name="heart" size={20} fill={wished ? 'currentColor' : 'none'} />
               </button>
-            </div>
-
-            <div className="rf-pdp__rating">
-              {Array.from({ length: 5 }, (_, i) => (
-                <Icon key={i} name="star" size={13} />
-              ))}
             </div>
 
             <div className="rf-pdp__price-wrap">
@@ -260,36 +270,47 @@ export default function ProductPage() {
               </button>
             </div>
 
-            <div className="rf-pdp__share">
-              <span>Share</span>
-              <a
-                href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Share on Facebook"
+            <div className="rf-pdp__share-wrap">
+              <button
+                type="button"
+                className="rf-pdp__share-toggle"
+                onClick={() => setShareOpen((s) => !s)}
               >
-                <Icon name="facebook" size={16} />
-              </a>
-              <a
-                href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Share on X"
-              >
-                <Icon name="twitter" size={16} />
-              </a>
-              <a
-                href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(window.location.href)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Share on Pinterest"
-              >
-                <Icon name="pinterest" size={16} />
-              </a>
-              <button type="button" onClick={handleCopy} aria-label="Copy link">
-                <Icon name="copy" size={16} />
-                {copied && <small className="rf-pdp__copied">Copied</small>}
+                <Icon name="share" size={14} />
+                <span>Share</span>
               </button>
+              {shareOpen && (
+                <div className="rf-pdp__share">
+                  <a
+                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Share on Facebook"
+                  >
+                    <Icon name="facebook" size={16} />
+                  </a>
+                  <a
+                    href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Share on X"
+                  >
+                    <Icon name="twitter" size={16} />
+                  </a>
+                  <a
+                    href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(window.location.href)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Share on Pinterest"
+                  >
+                    <Icon name="pinterest" size={16} />
+                  </a>
+                  <button type="button" onClick={handleCopy} aria-label="Copy link">
+                    <Icon name="copy" size={16} />
+                    {copied && <small className="rf-pdp__copied">Copied</small>}
+                  </button>
+                </div>
+              )}
             </div>
 
             <Accordion
