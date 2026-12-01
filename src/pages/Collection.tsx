@@ -9,6 +9,7 @@ import { SITE_URL, type CollectionInfo, type FacetGroup, type Product } from '..
 import { useDocumentMeta } from '../hooks';
 
 const FILTER_PARAM_KEYS: (keyof FilterParams)[] = [
+  'availability',
   'size',
   'colour',
   'fit',
@@ -33,7 +34,7 @@ export default function Collection() {
   const [hasMore, setHasMore] = useState(false);
   const [endCursor, setEndCursor] = useState<string | undefined>();
 
-  const sort = (searchParams.get('sort') as SortKey) || 'newest';
+  const sort = (searchParams.get('sort') as SortKey) || 'best-selling';
 
   const filters: FilterParams = useMemo(() => {
     const f: FilterParams = {};
@@ -41,6 +42,10 @@ export default function Collection() {
       const vals = searchParams.getAll(`filter.v.${k}`);
       if (vals.length) (f[k] as string[]) = vals;
     });
+    const pMin = searchParams.get('filter.v.price.gte');
+    const pMax = searchParams.get('filter.v.price.lte');
+    if (pMin) f.priceMin = Number(pMin);
+    if (pMax) f.priceMax = Number(pMax);
     return f;
   }, [searchParams]);
 
@@ -50,6 +55,13 @@ export default function Collection() {
       const vals = (filters[k] as string[] | undefined) || [];
       vals.forEach((v) => out.push({ key: k, value: v, label: `${k}: ${v}` }));
     });
+    if (filters.priceMin !== undefined || filters.priceMax !== undefined) {
+      out.push({
+        key: 'price',
+        value: 'range',
+        label: `Price: ₹${filters.priceMin ?? 0} – ₹${filters.priceMax ?? '∞'}`,
+      });
+    }
     return out;
   }, [filters]);
 
@@ -113,18 +125,31 @@ export default function Collection() {
   };
 
   const removeChip = (key: string, value: string) => {
+    if (key === 'price') {
+      handlePriceChange(undefined, undefined);
+      return;
+    }
     toggleFilter(key as keyof FilterParams, value);
+  };
+
+  const handlePriceChange = (min?: number, max?: number) => {
+    const next = new URLSearchParams(searchParams);
+    next.delete('filter.v.price.gte');
+    next.delete('filter.v.price.lte');
+    if (min !== undefined && !Number.isNaN(min)) next.set('filter.v.price.gte', String(min));
+    if (max !== undefined && !Number.isNaN(max)) next.set('filter.v.price.lte', String(max));
+    setSearchParams(next, { replace: true });
   };
 
   const clearAll = () => {
     const next = new URLSearchParams();
-    if (sort !== 'newest') next.set('sort', sort);
+    if (sort !== 'best-selling') next.set('sort', sort);
     setSearchParams(next, { replace: true });
   };
 
   const handleSortChange = (nextSort: SortKey) => {
     const next = new URLSearchParams(searchParams);
-    if (nextSort === 'newest') next.delete('sort');
+    if (nextSort === 'best-selling') next.delete('sort');
     else next.set('sort', nextSort);
     setSearchParams(next, { replace: true });
   };
@@ -158,9 +183,13 @@ export default function Collection() {
       </header>
 
       <FilterBar
+        shownCount={products.length}
         totalCount={totalCount}
         chips={chips}
+        filters={filters}
         sort={sort}
+        onToggleAvailability={(val) => toggleFilter('availability', val)}
+        onPriceChange={handlePriceChange}
         onOpenDrawer={() => setDrawerOpen(true)}
         onRemoveChip={removeChip}
         onClearAll={clearAll}

@@ -6,6 +6,8 @@ interface SortSelectProps {
 }
 
 const SORT_OPTIONS: { value: SortKey; label: string }[] = [
+  { value: 'best-selling', label: 'Best selling' },
+  { value: 'featured', label: 'Featured' },
   { value: 'newest', label: 'Newest First' },
   { value: 'price-asc', label: 'Price: Low to High' },
   { value: 'price-desc', label: 'Price: High to Low' },

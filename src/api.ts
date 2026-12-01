@@ -17,6 +17,7 @@ import {
 } from './data';
 
 export interface FilterParams {
+  availability?: ('in-stock' | 'out-of-stock')[];
   size?: string[];
   colour?: string[];
   fit?: string[];
@@ -28,7 +29,7 @@ export interface FilterParams {
   discountMin?: number;
 }
 
-export type SortKey = 'featured' | 'newest' | 'price-asc' | 'price-desc' | 'title-asc' | 'title-desc';
+export type SortKey = 'best-selling' | 'featured' | 'newest' | 'price-asc' | 'price-desc' | 'title-asc' | 'title-desc';
 
 export interface PageInfo {
   hasNextPage: boolean;
@@ -114,6 +115,14 @@ function buildFacets(items: Product[]): FacetGroup[] {
 function applyFiltersAndSort(items: Product[], filters?: FilterParams, sort: SortKey = 'newest'): Product[] {
   let list = [...items];
   if (filters) {
+    if (filters.availability?.length) {
+      list = list.filter((p) => {
+        const inStock = p.variants.some((v) => v.availableForSale);
+        if (filters.availability!.includes('in-stock') && inStock) return true;
+        if (filters.availability!.includes('out-of-stock') && !inStock) return true;
+        return false;
+      });
+    }
     if (filters.size?.length) {
       list = list.filter((p) =>
         p.variants.some((v) => v.availableForSale && filters.size!.includes(v.title))
